@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gather × AI Advisor Guy | AI Research Results Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --mars-blue: #003DA5;
+  --mars-red: #C8102E;
+  --teal: #0ABAB5;
+  --deep: #0A1E33;
+  --gold: #F5A623;
+  --coral: #FF6B6B;
+  --violet: #7C5CFC;
+  --surface: #F4F5F7;
+  --card: #FFFFFF;
+  --text: #0F1A2A;
+  --text2: #556377;
+  --border: rgba(15,26,42,0.07);
+  --sh: 0 1px 3px rgba(0,0,0,0.04), 0 4px 24px rgba(0,0,0,0.06);
+  --sh-hover: 0 4px 32px rgba(0,0,0,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--card);-webkit-font-smoothing:antialiased;}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+  background:var(--deep);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 55% at 75% 25%, rgba(200,16,46,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 50% at 25% 75%, rgba(10,186,181,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 30% at 50% 50%, rgba(124,92,252,0.06) 0%, transparent 50%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 60% 60% at 50% 50%, black 10%, transparent 80%);
+}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:140px 48px 100px;width:100%;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.07);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);border-radius:100px;
+  padding:7px 18px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:28px;
+  animation:fadeUp .7s ease both;
+}
+.hero-badge .dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+.hero h1{
+  font-family:'Fraunces',serif;font-size:clamp(38px,5.2vw,68px);font-weight:700;
+  line-height:1.08;color:#fff;max-width:800px;margin-bottom:20px;
+  animation:fadeUp .7s ease .1s both;
+}
+.hero h1 em{font-style:italic;color:var(--teal);}
+.hero-sub{font-size:18px;line-height:1.65;color:rgba(255,255,255,0.6);max-width:540px;margin-bottom:44px;animation:fadeUp .7s ease .2s both;}
+.hero-stats{display:flex;gap:44px;animation:fadeUp .7s ease .3s both;}
+.hero-stat .num{font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:#fff;}
+.hero-stat .lbl{font-size:12px;color:rgba(255,255,255,0.45);margin-top:3px;letter-spacing:.3px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══ SECTIONS ═══ */
+section{padding:88px 48px;}
+.container{max-width:1200px;margin:0 auto;}
+.s-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+.s-title{font-family:'Fraunces',serif;font-size:clamp(26px,3.2vw,40px);font-weight:700;line-height:1.15;margin-bottom:12px;}
+.s-desc{font-size:16px;line-height:1.65;color:var(--text2);max-width:600px;margin-bottom:48px;}
+
+/* ═══ STUDY SECTIONS ═══ */
+.study-section{border-bottom:1px solid var(--border);}
+.study-section:nth-child(odd){background:var(--surface);}
+.study-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:36px;}
+.study-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.study-header h2{font-family:'Fraunces',serif;font-size:28px;font-weight:700;line-height:1.2;}
+.study-header .study-tag{font-size:12px;font-weight:600;color:var(--teal);letter-spacing:.5px;margin-top:4px;}
+.study-intro{font-size:15px;line-height:1.7;color:var(--text2);max-width:700px;margin-bottom:40px;}
+
+/* ═══ DATA CARDS & GRIDS ═══ */
+.data-grid{display:grid;gap:24px;}
+.data-grid.g2{grid-template-columns:1fr 1fr;}
+.data-grid.g3{grid-template-columns:1fr 1fr 1fr;}
+.data-grid.g4{grid-template-columns:1fr 1fr 1fr 1fr;}
+
+.card{
+  background:var(--card);border-radius:16px;padding:28px 24px;
+  border:1px solid var(--border);transition:transform .3s, box-shadow .3s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh-hover);}
+.card-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);opacity:.6;margin-bottom:12px;}
+.card h4{font-size:15px;font-weight:600;margin-bottom:4px;}
+
+/* chart containers */
+.chart-wrap{position:relative;width:100%;aspect-ratio:16/10;}
+.chart-wrap canvas{width:100%!important;height:100%!important;}
+.chart-wrap-sq{position:relative;width:100%;aspect-ratio:1/1;}
+.chart-wrap-sq canvas{width:100%!important;height:100%!important;}
+
+/* KPI row */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+.kpi{background:var(--card);border-radius:12px;padding:20px;border:1px solid var(--border);text-align:center;}
+.kpi .val{font-family:'Fraunces',serif;font-size:28px;font-weight:700;}
+.kpi .lbl{font-size:11px;color:var(--text2);margin-top:2px;letter-spacing:.3px;}
+
+/* Verbatim quotes */
+.verbatim-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+.verbatim{
+  background:var(--card);border-radius:12px;padding:20px 22px;
+  border-left:3px solid var(--teal);border-top:1px solid var(--border);
+  border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  font-size:14px;line-height:1.6;color:var(--text);font-style:italic;
+}
+.verbatim .v-meta{font-style:normal;font-size:11px;color:var(--text2);margin-top:8px;font-weight:600;}
+
+/* Perceptual map */
+.perceptual-map{
+  position:relative;width:100%;aspect-ratio:1.4/1;
+  background:var(--card);border-radius:16px;border:1px solid var(--border);
+  overflow:hidden;
+}
+.pm-axis-x,.pm-axis-y{position:absolute;background:var(--border);}
+.pm-axis-x{width:80%;height:1px;top:50%;left:10%;}
+.pm-axis-y{width:1px;height:80%;top:10%;left:50%;}
+.pm-label{position:absolute;font-size:10px;font-weight:600;color:var(--text2);letter-spacing:1px;text-transform:uppercase;}
+.pm-label.top{top:6%;left:50%;transform:translateX(-50%);}
+.pm-label.bottom{bottom:6%;left:50%;transform:translateX(-50%);}
+.pm-label.left{left:4%;top:50%;transform:translateY(-50%) rotate(-90deg);}
+.pm-label.right{right:4%;top:50%;transform:translateY(-50%) rotate(90deg);}
+.pm-dot{
+  position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:#fff;cursor:default;
+  transition:transform .3s;
+}
+.pm-dot:hover{transform:scale(1.15);}
+.pm-dot-label{
+  position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;font-size:10px;font-weight:600;color:var(--text);
+}
+
+/* Occasion heatmap */
+.heatmap-table{width:100%;border-collapse:separate;border-spacing:3px;margin-top:16px;}
+.heatmap-table th{font-size:10px;font-weight:600;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;padding:8px 6px;text-align:center;}
+.heatmap-table th:first-child{text-align:left;}
+.heatmap-table td{text-align:center;padding:10px 6px;border-radius:8px;font-size:12px;font-weight:600;color:#fff;min-width:60px;}
+.heatmap-table td:first-child{text-align:left;color:var(--text);font-weight:500;background:transparent!important;font-size:13px;}
+
+/* Bar list */
+.bar-list{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+.bar-item{display:flex;align-items:center;gap:12px;}
+.bar-item .bar-label{font-size:13px;font-weight:500;width:140px;flex-shrink:0;text-align:right;}
+.bar-track{flex:1;height:24px;background:var(--surface);border-radius:6px;overflow:hidden;position:relative;}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:#fff;transition:width 1s ease;}
+
+/* Segment tags */
+.seg-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.seg-tag{font-size:11px;font-weight:600;padding:5px 14px;border-radius:100px;background:rgba(10,186,181,0.08);color:var(--teal);border:1px solid rgba(10,186,181,0.15);}
+
+/* ═══ ADVANTAGE ═══ */
+.adv-section{background:var(--deep);color:#fff;position:relative;overflow:hidden;}
+.adv-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 80% 50%, rgba(10,186,181,0.06) 0%, transparent 70%);}
+.adv-section .s-title{color:#fff;}
+.adv-section .s-desc{color:rgba(255,255,255,0.55);}
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;position:relative;}
+.adv-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:28px 24px;backdrop-filter:blur(8px);transition:background .3s,border-color .3s;}
+.adv-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(10,186,181,0.25);}
+.adv-card .adv-n{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--teal);margin-bottom:10px;}
+.adv-card h4{font-size:15px;font-weight:600;margin-bottom:6px;}
+.adv-card p{font-size:13px;line-height:1.6;color:rgba(255,255,255,0.5);}
+
+/* ═══ CTA ═══ */
+.cta{text-align:center;padding:88px 48px;background:var(--surface);}
+.cta .s-title{max-width:550px;margin:0 auto 12px;}
+.cta .s-desc{max-width:440px;margin:0 auto 36px;}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--mars-blue),var(--teal));
+  color:#fff;font-size:15px;font-weight:600;padding:14px 32px;
+  border-radius:100px;text-decoration:none;border:none;cursor:pointer;
+  font-family:inherit;transition:transform .3s,box-shadow .3s;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,61,165,0.25);}
+.cta-btn svg{width:16px;height:16px;}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  section{padding:64px 20px;}
+  .hero-inner{padding:100px 20px 60px;}
+  .data-grid.g2,.data-grid.g3,.data-grid.g4{grid-template-columns:1fr;}
+  .kpi-row{grid-template-columns:1fr 1fr;}
+  .verbatim-grid{grid-template-columns:1fr;}
+  .adv-grid{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;gap:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span> AI Advisor Guy · Growth Advisory Research Preview</div>
+    <h1>What <em>real results</em> look like from Gather</h1>
+    <p class="hero-sub">These are synthetic results generated to preview the kind of insight Gather produces for AI consultancies like AI Advisor Guy — understanding how SMBs perceive, buy, and adopt AI advisory services across New England and beyond. All delivered within 7 days.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">5 studies</div><div class="lbl">Scoped for AI Advisor Guy</div></div>
+      <div class="hero-stat"><div class="num">n=300–500</div><div class="lbl">Per study</div></div>
+      <div class="hero-stat"><div class="num">7 days</div><div class="lbl">Kick-off to delivery</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 1: THOUGHT LEADERSHIP
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(148,97,234,0.08);">💡</div>
+      <div>
+        <h2>Thought Leadership Study</h2>
+        <div class="study-tag">AI Adoption Reality Check · n=275 SMB Decision Makers · New England + National</div>
+      </div>
+    </div>
+    <p class="study-intro">Original research designed to fuel AI Advisor Guy's content marketing and speaking engagements — probing where SMB leaders actually stand on AI adoption vs. the hype narrative. Respondents included CEOs, COOs, and VPs at companies with 10–500 employees, the exact profile of AI Advisor Guy's AI Strategy Snapshot and Fractional Leadership clients. Counter-intuitive findings surfaced around the gap between AI enthusiasm and execution reality.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">4</div><div class="lbl">Headline-Grade Findings</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">73%</div><div class="lbl">Say AI Strategy Fails at People, Not Tech</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">14</div><div class="lbl">Quotable Data Points</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">#1</div><div class="lbl">Barrier: Change Management</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Contrarian Finding — Where the Consensus Is Wrong</div>
+        <div class="chart-wrap"><canvas id="s1_contrarian"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Decision-Maker AI Adoption Barriers Ranked</div>
+        <div class="chart-wrap"><canvas id="s1_barriers"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Publishable Headline Findings</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;">
+        <div style="background:rgba(124,92,252,0.06);border:1px solid rgba(124,92,252,0.15);border-radius:12px;padding:16px 18px;">
+          <h4 style="font-size:14px;font-weight:700;color:var(--violet);margin-bottom:4px;">📰 "95% of AI projects fail — but not for the reason you think"</h4>
+          <p style="font-size:13px;line-height:1.55;color:var(--text2);">73% of SMB leaders say AI adoption stalls at change management, not technology. Only 12% cited technical complexity as their primary blocker — yet 81% of vendor pitches lead with tech capabilities.</p>
+        </div>
+        <div style="background:rgba(10,186,181,0.06);border:1px solid rgba(10,186,181,0.15);border-radius:12px;padding:16px 18px;">
+          <h4 style="font-size:14px;font-weight:700;color:var(--teal);margin-bottom:4px;">📰 "The $495 entry point is the sweet spot nobody's pricing"</h4>
+          <p style="font-size:13px;line-height:1.55;color:var(--text2);">68% of SMB leaders would pay $300–$700 for an initial AI assessment. Just 9% are comfortable committing $10K+ before seeing proof. The Strategy Snapshot model aligns perfectly with this threshold.</p>
+        </div>
+        <div style="background:rgba(245,166,35,0.06);border:1px solid rgba(245,166,35,0.15);border-radius:12px;padding:16px 18px;">
+          <h4 style="font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px;">📰 "SMBs want a translator, not a technologist"</h4>
+          <p style="font-size:13px;line-height:1.55;color:var(--text2);">When asked to describe their ideal AI advisor, 64% used business-fluency language ("understands my P&L," "speaks my language") vs. 22% who prioritized technical credentials. The "AI Translator" positioning resonates deeply.</p>
+        </div>
+        <div style="background:rgba(200,16,46,0.06);border:1px solid rgba(200,16,46,0.15);border-radius:12px;padding:16px 18px;">
+          <h4 style="font-size:14px;font-weight:700;color:var(--mars-red);margin-bottom:4px;">📰 "The 30-day pilot is the trust accelerator"</h4>
+          <p style="font-size:13px;line-height:1.55;color:var(--text2);">82% of SMBs who completed a short pilot converted to longer engagements. Leaders who saw one measurable win within 30 days were 4.3× more likely to expand scope. Speed-to-proof is the #1 trust signal.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"Everyone talks about AI adoption — the real blocker is that my team doesn't trust it. I need someone who can sell the vision internally, not just build the tool."<div class="v-meta">— CEO, 45-person manufacturing firm, NH</div></div>
+      <div class="verbatim">"I've been pitched by three agencies charging $50K for a 'roadmap.' I need someone to sit with me for 90 minutes, look at my actual workflows, and tell me where to start."<div class="v-meta">— COO, 120-person services company, MA</div></div>
+      <div class="verbatim">"We spent $30K on an AI chatbot that nobody on the team uses. The technology works — the adoption plan was nonexistent."<div class="v-meta">— VP Operations, 80-person financial services firm, RI</div></div>
+      <div class="verbatim">"ROI is the wrong frame for AI at our scale. It's about compounding capability — doing the same work with fewer bottlenecks so we can grow without hiring."<div class="v-meta">— Founder, 25-person marketing agency, Boston</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 2: CATEGORY TRENDS
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(255,182,68,0.08);">📈</div>
+      <div>
+        <h2>Category Trends & Emerging Spaces</h2>
+        <div class="study-tag">AI Consulting Services Landscape · n=400 SMB Buyers · 6-Month Signal Scan</div>
+      </div>
+    </div>
+    <p class="study-intro">Surfaces emerging behaviors, unmet needs, and white-space opportunities within the AI consulting and fractional advisory category. Respondents included buyers of services from firms like Accenture's SMB practice, Deloitte Digital, boutique AI consultancies, and freelance AI strategists — the competitive set AI Advisor Guy operates within. Ideal for positioning the AI Strategy Snapshot, 30-Day Pilot, and Fractional Leadership offerings against where the market is heading.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">5</div><div class="lbl">White-Space Opportunities</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">34%</div><div class="lbl">Category Growth YoY</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">19</div><div class="lbl">Emerging Behaviors Tracked</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">2.4×</div><div class="lbl">YoY Signal Acceleration</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Trend Momentum Index — AI Advisory Services</div>
+        <div class="chart-wrap"><canvas id="s2_momentum"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">White-Space Sizing (Est. Revenue Potential)</div>
+        <div class="chart-wrap"><canvas id="s2_whitespace"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Emerging White-Space Opportunities</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;">
+        <div style="background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:12px;padding:16px 18px;">
+          <h4 style="font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px;">🔥 "AI Audit as a Service"</h4>
+          <p style="font-size:13px;line-height:1.55;color:var(--text2);">52% of SMBs have purchased AI tools in the last 18 months that are underutilized. They want a consultant to audit what they already have — not sell more tools. <strong>The AI Strategy Snapshot is perfectly positioned here.</strong></p>
+        </div>
+        <div style="background:rgba(10,186,181,0.06);border:1px solid rgba(10,186,181,0.15);border-radius:12px;padding:16px 18px;">
+          <h4 style="font-size:14px;font-weight:700;color:var(--teal);margin-bottom:4px;">⚡ "Fractional AI Officer"</h4>
+          <p style="font-size:13px;line-height:1.55;color:var(--text2);">37% of mid-market firms want ongoing AI leadership but can't justify a $200K+ full-time hire. The fractional model is accelerating 2.4× YoY — but few providers have productized it. <strong>AI Advisor Guy's Fractional Leadership tier owns this.</strong></p>
+        </div>
+        <div style="background:rgba(124,92,252,0.06);border:1px solid rgba(124,92,252,0.15);border-radius:12px;padding:16px 18px;">
+          <h4 style="font-size:14px;font-weight:700;color:var(--violet);margin-bottom:4px;">🎯 "Team Enablement Workshops"</h4>
+          <p style="font-size:13px;line-height:1.55;color:var(--text2);">61% of decision-makers say the biggest gap isn't strategy — it's their team's AI fluency. Custom workshops with hands-on tool training are the fastest-growing sub-category. <strong>AI Advisor Guy's Custom Workshops map directly.</strong></p>
+        </div>
+        <div style="background:rgba(200,16,46,0.06);border:1px solid rgba(200,16,46,0.15);border-radius:12px;padding:16px 18px;">
+          <h4 style="font-size:14px;font-weight:700;color:var(--mars-red);margin-bottom:4px;">🏙️ "Regional AI Ecosystem Builder"</h4>
+          <p style="font-size:13px;line-height:1.55;color:var(--text2);">New England SMBs trust local advisors 2.8× more than national firms. Events like Tech Week 2026 and community presence create outsized credibility. <strong>No national competitor can replicate this.</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"Nobody in the AI consulting space has figured out how to make it affordable for a 30-person company. The first one who does wins the whole mid-market."<div class="v-meta">— CEO, 35-person logistics firm, Worcester MA</div></div>
+      <div class="verbatim">"I'm buying adjacent services — hiring a virtual assistant agency — because nobody offers what I actually need: someone to teach my team to use ChatGPT and Zapier properly."<div class="v-meta">— COO, 60-person e-commerce company, Providence RI</div></div>
+      <div class="verbatim">"This fractional AI advisor thing is niche today but I see it everywhere on LinkedIn. In 18 months every mid-market company will want one."<div class="v-meta">— VP Strategy, 200-person healthcare company, Boston</div></div>
+      <div class="verbatim">"The category is fragmenting — companies want specialists who understand their industry, not generalist 'AI transformation' firms."<div class="v-meta">— Founder, 15-person SaaS startup, Manchester NH</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 3: COMPETITIVE ANALYSIS
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(255,107,107,0.08);">⚔️</div>
+      <div>
+        <h2>Competitive Intelligence</h2>
+        <div class="study-tag">AI Advisory Competitive Landscape · n=420 · 6 Competitor Types Benchmarked</div>
+      </div>
+    </div>
+    <p class="study-intro">Head-to-head comparison of AI Advisor Guy's positioning against the full competitive set: Big 4 consulting firms (Deloitte, Accenture), boutique AI consultancies, freelance AI strategists on Upwork/Toptal, SaaS vendor-led "AI success teams," and tech-focused agencies. Respondents dialogued through real purchase scenarios and switching decisions to surface where AI Advisor Guy wins, loses, and where loyalty is fragile.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">47%</div><div class="lbl">Prefer Boutique over Big 4</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">3.9/5</div><div class="lbl">Switching Propensity Score</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">29%</div><div class="lbl">At-Risk Loyalists (Current Provider)</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">8</div><div class="lbl">Differentiators Identified</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Head-to-Head Attribute Wins — AI Advisor Guy vs. Competitive Set</div>
+        <div class="chart-wrap"><canvas id="s3_heads"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Switching Triggers (% Citing as Primary Reason)</div>
+        <div class="chart-wrap"><canvas id="s3_triggers"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Competitive Perception Map — Price vs. Perceived Value</div>
+      <div class="chart-wrap"><canvas id="s3_scatter"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"Accenture quoted us $150K for a 'digital transformation roadmap.' I need someone to spend a day understanding my business and give me three things to do this month — not a 60-page deck."<div class="v-meta">— CEO, 40-person manufacturer, NH</div></div>
+      <div class="verbatim">"I hired a freelancer from Upwork for $75/hour. Great at building the tool, terrible at understanding why my team wouldn't use it. The business context was totally missing."<div class="v-meta">— VP Operations, 90-person services firm, MA</div></div>
+      <div class="verbatim">"Honestly, the three boutique AI consultants I talked to are interchangeable. The one who got my business was the one who showed me a prototype in the first meeting."<div class="v-meta">— COO, 55-person fintech, Boston</div></div>
+      <div class="verbatim">"Our HubSpot rep keeps pushing their AI features. They know the tool, but they don't know my business. I need the reverse — someone who knows my business and picks the right tool."<div class="v-meta">— Marketing Director, 70-person agency, Providence</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 4: BRAND TRACKER & SENTIMENT
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(61,213,152,0.08);">📊</div>
+      <div>
+        <h2>Brand Tracker & Sentiment</h2>
+        <div class="study-tag">AI Advisor Guy Brand Health · n=500 · Quarterly Wave 1 Baseline</div>
+      </div>
+    </div>
+    <p class="study-intro">Longitudinal study tracking unaided awareness, consideration, and emotional associations for AI Advisor Guy and the Compound Effect brand vs. key competitors including Deloitte Digital, boutique AI firms, freelance strategists, and SaaS vendor advisory teams. Sentiment vectors extracted from open-ended verbatims about trust, expertise perception, and willingness to recommend.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">+17pts</div><div class="lbl">Aided Awareness (New England)</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">76%</div><div class="lbl">Net Positive Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">#2</div><div class="lbl">Consideration Rank (Regional)</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">21</div><div class="lbl">Sentiment Themes Surfaced</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Perceptual Map — AI Advisory Brand Positioning</div>
+        <div class="perceptual-map" id="s4_percMap">
+          <div class="pm-axis-x"></div>
+          <div class="pm-axis-y"></div>
+          <div class="pm-label top">Premium / Enterprise</div>
+          <div class="pm-label bottom">Accessible / SMB</div>
+          <div class="pm-label left">Technical Execution</div>
+          <div class="pm-label right">Strategic Advisory</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Emotional Association Radar</div>
+        <div class="chart-wrap"><canvas id="s4_radar"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Sentiment Trend — Quarterly Projection (Indexed to 100)</div>
+      <div class="chart-wrap"><canvas id="s4_trend"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"I saw Kham speak at a local business event and immediately thought — this is the kind of person I'd trust with my AI strategy. Not a big firm, a real practitioner."<div class="v-meta">— CEO, 50-person construction firm, MA</div></div>
+      <div class="verbatim">"AI Advisor Guy feels like the anti-consultant. No jargon, no fluff. They actually build things and show you what works."<div class="v-meta">— Founder, 20-person e-commerce brand, RI</div></div>
+      <div class="verbatim">"I've seen them mentioned in a few publications now — they're showing up everywhere in a good way, not spammy. Feels earned, not paid."<div class="v-meta">— VP, 100-person healthcare company, NH</div></div>
+      <div class="verbatim">"Honestly I hadn't heard of them until a friend recommended the Strategy Snapshot. After that 90 minutes, I immediately booked the 30-day pilot. The trust just clicked."<div class="v-meta">— COO, 65-person SaaS company, Boston</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 5: GENERATIONAL DEEP-DIVE
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(255,107,107,0.08);">👥</div>
+      <div>
+        <h2>Generational Deep-Dive</h2>
+        <div class="study-tag">Gen Z · Millennial · Gen X Decision Makers · n=450 (150 per cohort)</div>
+      </div>
+    </div>
+    <p class="study-intro">Adaptive conversations tuned to each generational cohort of SMB decision-makers — surfacing how AI advisory purchase drivers, trust signals, content consumption, and engagement preferences differ between Gen Z founders (18–27), Millennial leaders (28–43), and Gen X executives (44–59). Critical for AI Advisor Guy's content strategy, event programming for Tech Week 2026, and sales process design.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">3.7×</div><div class="lbl">Gen Z Social Influence on AI Buying</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">62%</div><div class="lbl">Millennials Want Hybrid Advisory</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">74%</div><div class="lbl">Gen X Referral-Driven</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">16</div><div class="lbl">Cross-Cohort Differences</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">AI Advisory Purchase Drivers by Generation</div>
+        <div class="chart-wrap"><canvas id="s5_drivers"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Content Channel Trust by Cohort</div>
+        <div class="chart-wrap"><canvas id="s5_channels"></canvas></div>
+      </div>
+    </div>
+
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Willingness to Pay for AI Advisory (by Cohort)</div>
+        <div class="chart-wrap"><canvas id="s5_wtp"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Generational Implications for AI Advisor Guy</div>
+        <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px;">
+          <div style="background:rgba(124,92,252,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--violet);margin-bottom:4px;">🚀 Gen Z Founders (18–27)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Want speed and proof. Discover through TikTok, YouTube, and peer Slack groups. 78% would book a service after watching a 3-minute case study video. Custom Workshop format resonates — they want to learn, not delegate.</p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px;">💼 Millennial Leaders (28–43)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Highest category spend. Research obsessively — check LinkedIn, read case studies, ask for references. AI Strategy Snapshot is the ideal entry point. 62% want ongoing hybrid advisory (fractional + async). Most likely to scale to Blueprint or Fractional Leadership.</p>
+          </div>
+          <div style="background:rgba(245,166,35,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px;">🤝 Gen X Executives (44–59)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Highest trust threshold, but once won, most loyal. 74% choose advisors through referrals and in-person events (Tech Week 2026 is a perfect channel). Need hand-holding through adoption. Respond best to the "AI Translator" framing over technical credentials.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"I saw a TikTok breakdown of how a local business used AI agents to cut their admin work by 40%. I DM'd the creator asking who built it. That's how I find vendors now."<div class="v-meta">— Male, 24, Gen Z Founder, e-commerce</div></div>
+      <div class="verbatim">"I spent three weeks researching AI consultants. Read every LinkedIn post, watched webinars, checked references. The $495 Strategy Snapshot felt right because it's a low-risk way to evaluate someone before committing $10K+."<div class="v-meta">— Female, 36, Millennial VP, SaaS company</div></div>
+      <div class="verbatim">"My business partner heard Kham speak at a chamber event and said 'you need to meet this guy.' That's how I make decisions — trusted referrals, not ads."<div class="v-meta">— Male, 52, Gen X CEO, manufacturing</div></div>
+      <div class="verbatim">"Don't send me a PDF roadmap. Sit with my team, show them how to use the tools, and make sure they're still using them a month later. That's what I'll pay for."<div class="v-meta">— Female, 48, Gen X COO, healthcare services</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADVANTAGE ═══ -->
+<section class="adv-section">
+  <div class="container">
+    <div class="s-label" style="color:var(--teal);">The Gather Advantage</div>
+    <div class="s-title">Why this is different</div>
+    <p class="s-desc">Traditional research forces a trade-off: qualitative depth or quantitative scale. Gather eliminates that trade-off.</p>
+    <div class="adv-grid">
+      <div class="adv-card"><div class="adv-n">7 days</div><h4>Speed to Insight</h4><p>From kick-off to production-ready report. No 6-week timelines.</p></div>
+      <div class="adv-card"><div class="adv-n">10×</div><h4>Signal Density</h4><p>15–20 min adaptive dialogue per respondent. Qual depth at quant scale.</p></div>
+      <div class="adv-card"><div class="adv-n">n=300+</div><h4>Stat Confidence</h4><p>Segment-level findings with quantified theme frequencies.</p></div>
+      <div class="adv-card"><div class="adv-n">AI</div><h4>Adaptive Moderation</h4><p>Every follow-up is tailored. No two conversations are the same.</p></div>
+      <div class="adv-card"><div class="adv-n">📱</div><h4>Mobile-Native</h4><p>2–3× completion rates. Respondents engage on their own time.</p></div>
+      <div class="adv-card"><div class="adv-n">📊</div><h4>Ready to Present</h4><p>Interactive dashboards. No reformatting. Walk straight into the boardroom.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta">
+  <div class="container">
+    <div class="s-label">Next Steps</div>
+    <div class="s-title">Let's scope a pilot study for AI Advisor Guy</div>
+    <p class="s-desc">We recommend starting with the Thought Leadership study — it fuels your content, speaking engagements, and establishes AI Advisor Guy as the definitive voice on pragmatic AI adoption for SMBs.</p>
+    <a href="mailto:jay@gatherhq.com" class="cta-btn">Let's Talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <p style="font-size:13px;color:var(--text2);margin-top:16px;">Your contact: Jay Flaherty · <a href="mailto:jay@gatherhq.com" style="color:var(--teal);">jay@gatherhq.com</a></p>
+  </div>
+</section>
+
+<script>
+// ═══ CHART.JS DEFAULTS ═══
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#556377';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.pointStyleWidth = 8;
+Chart.defaults.plugins.legend.labels.padding = 16;
+Chart.defaults.elements.bar.borderRadius = 4;
+
+const COLORS = {
+  blue:'#003DA5', red:'#C8102E', teal:'#0ABAB5', gold:'#F5A623',
+  coral:'#FF6B6B', violet:'#7C5CFC', deep:'#0A1E33', text2:'#556377'
+};
+
+// ═══ STUDY 1: THOUGHT LEADERSHIP ═══
+
+// Contrarian Finding Chart — "What SMBs believe is the #1 AI adoption blocker" vs "What vendors pitch as #1"
+new Chart(document.getElementById('s1_contrarian'), {
+  type: 'bar',
+  data: {
+    labels: ['Change\nManagement', 'Unclear\nROI', 'Budget\nConstraints', 'Data\nReadiness', 'Technical\nComplexity', 'Talent\nShortage'],
+    datasets: [
+      {label:'SMB Leaders Say', data:[73,61,54,41,12,9], backgroundColor:COLORS.teal},
+      {label:'Vendors Pitch As', data:[8,22,15,18,81,56], backgroundColor:COLORS.coral},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// Decision-Maker Barriers Ranked
+new Chart(document.getElementById('s1_barriers'), {
+  type: 'bar',
+  data: {
+    labels: ['Team resistance\nto change','Can\'t measure\nROI quickly','Don\'t know\nwhere to start','Too expensive\nto pilot','Don\'t trust\nvendor claims','Lack of internal\nAI skills','Data isn\'t\norganized','Security &\ncompliance fears'],
+    datasets: [{
+      data: [73,61,58,54,47,41,38,23],
+      backgroundColor: [COLORS.red, COLORS.coral, COLORS.gold, COLORS.gold, COLORS.teal, COLORS.teal, COLORS.blue, COLORS.text2],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,max:85,ticks:{callback:v=>v+'%'}},y:{ticks:{font:{size:10}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+// ═══ STUDY 2: CATEGORY TRENDS ═══
+
+// Trend Momentum Index
+new Chart(document.getElementById('s2_momentum'), {
+  type: 'line',
+  data: {
+    labels: ['Jan 2025','Mar 2025','May 2025','Jul 2025','Sep 2025','Nov 2025'],
+    datasets: [
+      {label:'Fractional AI Advisory', data:[100,118,132,151,174,208], borderColor:COLORS.teal, backgroundColor:COLORS.teal, tension:0.3, pointRadius:4},
+      {label:'AI Workshops / Upskilling', data:[100,112,127,148,162,189], borderColor:COLORS.violet, backgroundColor:COLORS.violet, tension:0.3, pointRadius:4},
+      {label:'AI Strategy Assessments', data:[100,108,119,131,143,157], borderColor:COLORS.gold, backgroundColor:COLORS.gold, tension:0.3, pointRadius:4},
+      {label:'Full-Service AI Agency', data:[100,103,106,109,111,113], borderColor:COLORS.text2, backgroundColor:COLORS.text2, tension:0.3, pointRadius:4},
+      {label:'Freelance AI Consultant', data:[100,107,112,115,118,121], borderColor:COLORS.coral, backgroundColor:COLORS.coral, tension:0.3, pointRadius:4},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{min:90,max:220,ticks:{callback:v=>v}},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom',labels:{font:{size:10}}}}
+  }
+});
+
+// White-Space Sizing
+new Chart(document.getElementById('s2_whitespace'), {
+  type: 'bar',
+  data: {
+    labels: ['AI Audit-as-\na-Service','Fractional\nAI Officer','Team\nEnablement','Regional AI\nEcosystem','AI-Powered\nProcess Design'],
+    datasets: [{
+      label:'Est. Addressable Market ($M)',
+      data: [340,280,215,125,180],
+      backgroundColor: [COLORS.gold, COLORS.teal, COLORS.violet, COLORS.red, COLORS.blue],
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,ticks:{callback:v=>'$'+v+'M'}},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+// ═══ STUDY 3: COMPETITIVE ANALYSIS ═══
+
+// Head-to-Head Attribute Wins
+new Chart(document.getElementById('s3_heads'), {
+  type: 'radar',
+  data: {
+    labels: ['Business Acumen', 'Speed to Value', 'Price Accessibility', 'Hands-On Execution', 'Change Management', 'Technical Depth', 'Scalability'],
+    datasets: [
+      {label:'AI Advisor Guy', data:[89,84,82,88,81,72,63], borderColor:COLORS.teal, backgroundColor:'rgba(10,186,181,0.1)', pointBackgroundColor:COLORS.teal},
+      {label:'Big 4 Consultancies', data:[71,32,18,41,55,78,92], borderColor:COLORS.blue, backgroundColor:'rgba(0,61,165,0.06)', pointBackgroundColor:COLORS.blue},
+      {label:'Freelance AI Strategists', data:[48,71,88,76,23,69,31], borderColor:COLORS.gold, backgroundColor:'rgba(245,166,35,0.06)', pointBackgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{r:{beginAtZero:true,max:100,ticks:{display:false},grid:{color:'rgba(0,0,0,0.05)'},pointLabels:{font:{size:10,weight:'600'}}}},
+    plugins:{legend:{position:'bottom',labels:{font:{size:10}}}}
+  }
+});
+
+// Switching Triggers
+new Chart(document.getElementById('s3_triggers'), {
+  type: 'bar',
+  data: {
+    labels: ['Faster time\nto results','Lower initial\ncommitment','Hands-on\n(not just strategy)','Better business\nunderstanding','Proven ROI\ncase studies','Local / accessible\nrelationship','Team adoption\nsupport'],
+    datasets: [{
+      data: [67,58,53,51,44,38,33],
+      backgroundColor: [COLORS.teal, COLORS.blue, COLORS.violet, COLORS.gold, COLORS.coral, COLORS.red, COLORS.text2],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,max:80,ticks:{callback:v=>v+'%'}},y:{ticks:{font:{size:10}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+// Competitive Scatter — Price vs. Perceived Value
+new Chart(document.getElementById('s3_scatter'), {
+  type: 'scatter',
+  data: {
+    datasets: [
+      {label:'AI Advisor Guy', data:[{x:35,y:86}], backgroundColor:COLORS.teal, pointRadius:16, pointHoverRadius:18},
+      {label:'Deloitte Digital', data:[{x:92,y:74}], backgroundColor:COLORS.blue, pointRadius:14},
+      {label:'Accenture SMB', data:[{x:88,y:71}], backgroundColor:COLORS.blue, pointRadius:13},
+      {label:'Boutique AI Firm A', data:[{x:55,y:68}], backgroundColor:COLORS.gold, pointRadius:11},
+      {label:'Boutique AI Firm B', data:[{x:62,y:62}], backgroundColor:COLORS.gold, pointRadius:10},
+      {label:'Freelance (Toptal)', data:[{x:28,y:54}], backgroundColor:COLORS.coral, pointRadius:11},
+      {label:'Freelance (Upwork)', data:[{x:18,y:38}], backgroundColor:COLORS.coral, pointRadius:10},
+      {label:'SaaS Vendor Advisory', data:[{x:12,y:43}], backgroundColor:COLORS.text2, pointRadius:10},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{
+      x:{title:{display:true,text:'Perceived Price Level →',font:{weight:'600'}},min:0,max:100},
+      y:{title:{display:true,text:'Perceived Strategic Value →',font:{weight:'600'}},min:20,max:100}
+    },
+    plugins:{
+      legend:{position:'bottom',labels:{font:{size:10},padding:10}},
+      tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: Price ${ctx.parsed.x}, Value ${ctx.parsed.y}`}}
+    }
+  }
+});
+
+// ═══ STUDY 4: BRAND TRACKER ═══
+
+// Perceptual Map dots
+const s4brands = [
+  {name:"AI Advisor Guy", x:62, y:62, size:44, color:COLORS.teal},
+  {name:"Deloitte Digital", x:72, y:18, size:38, color:COLORS.blue},
+  {name:"Accenture", x:65, y:22, size:36, color:COLORS.blue},
+  {name:"Boutique Firm A", x:55, y:45, size:28, color:COLORS.gold},
+  {name:"Freelancer (Toptal)", x:30, y:55, size:26, color:COLORS.coral},
+  {name:"Freelancer (Upwork)", x:25, y:72, size:24, color:COLORS.coral},
+  {name:"SaaS Vendor Team", x:38, y:65, size:26, color:COLORS.text2},
+  {name:"McKinsey", x:78, y:12, size:30, color:COLORS.violet},
+];
+const s4map = document.getElementById('s4_percMap');
+s4brands.forEach(b => {
+  const dot = document.createElement('div');
+  dot.className = 'pm-dot';
+  dot.style.cssText = `width:${b.size}px;height:${b.size}px;background:${b.color};left:calc(${b.x}% - ${b.size/2}px);top:calc(${b.y}% - ${b.size/2}px);`;
+  dot.innerHTML = `<span class="pm-dot-label">${b.name}</span>`;
+  s4map.appendChild(dot);
+});
+
+// Emotional Association Radar
+new Chart(document.getElementById('s4_radar'), {
+  type: 'radar',
+  data: {
+    labels: ['Trustworthy', 'Practical', 'Innovative', 'Accessible', 'Authoritative', 'Empathetic'],
+    datasets: [
+      {label:'AI Advisor Guy', data:[84,91,76,88,72,82], borderColor:COLORS.teal, backgroundColor:'rgba(10,186,181,0.1)', pointBackgroundColor:COLORS.teal},
+      {label:'Big 4 Avg.', data:[68,42,71,28,92,31], borderColor:COLORS.blue, backgroundColor:'rgba(0,61,165,0.06)', pointBackgroundColor:COLORS.blue},
+      {label:'Freelancer Avg.', data:[44,73,62,84,35,48], borderColor:COLORS.gold, backgroundColor:'rgba(245,166,35,0.06)', pointBackgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{r:{beginAtZero:true,max:100,ticks:{display:false},grid:{color:'rgba(0,0,0,0.05)'},pointLabels:{font:{size:11,weight:'600'}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// Sentiment Trend
+new Chart(document.getElementById('s4_trend'), {
+  type: 'line',
+  data: {
+    labels: ['Q1 2025\n(Baseline)','Q2 2025','Q3 2025','Q4 2025\n(Projected)'],
+    datasets: [
+      {label:'AI Advisor Guy', data:[100,108,117,126], borderColor:COLORS.teal, backgroundColor:COLORS.teal, tension:0.3, pointRadius:5},
+      {label:'Deloitte Digital', data:[100,101,99,97], borderColor:COLORS.blue, backgroundColor:COLORS.blue, tension:0.3, pointRadius:4},
+      {label:'Boutique Avg.', data:[100,103,106,108], borderColor:COLORS.gold, backgroundColor:COLORS.gold, tension:0.3, pointRadius:4},
+      {label:'Freelancer Avg.', data:[100,98,95,92], borderColor:COLORS.coral, backgroundColor:COLORS.coral, tension:0.3, pointRadius:4},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{min:85,max:135,ticks:{callback:v=>v}},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 5: GENERATIONAL DEEP-DIVE ═══
+
+// Purchase Drivers by Generation
+new Chart(document.getElementById('s5_drivers'), {
+  type: 'bar',
+  data: {
+    labels: ['Speed to\nResults','Proven Case\nStudies','Low Entry\nPrice','Hands-On\nExecution','Referral /\nTrust','Content &\nThought Leadership','Local\nPresence'],
+    datasets: [
+      {label:'Gen Z (18–27)', data:[87,42,74,81,31,68,22], backgroundColor:COLORS.violet},
+      {label:'Millennial (28–43)', data:[72,83,62,76,68,79,41], backgroundColor:COLORS.teal},
+      {label:'Gen X (44–59)', data:[53,71,48,69,89,44,72], backgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:9}}}},
+    plugins:{legend:{position:'bottom',labels:{font:{size:10}}}}
+  }
+});
+
+// Content Channel Trust by Cohort
+new Chart(document.getElementById('s5_channels'), {
+  type: 'bar',
+  data: {
+    labels: ['LinkedIn','TikTok /\nShort Video','YouTube\nLong-Form','Podcasts','In-Person\nEvents','Email\nNewsletter','Reddit /\nForums'],
+    datasets: [
+      {label:'Gen Z', data:[38,82,71,44,19,12,61], backgroundColor:COLORS.violet},
+      {label:'Millennial', data:[79,34,62,71,52,58,53], backgroundColor:COLORS.teal},
+      {label:'Gen X', data:[61,11,38,52,78,67,18], backgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:9}}}},
+    plugins:{legend:{position:'bottom',labels:{font:{size:10}}}}
+  }
+});
+
+// Willingness to Pay
+new Chart(document.getElementById('s5_wtp'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Under $500 (Snapshot)', '$500–$2K (Pilot)', '$2K–$5K (Blueprint)', '$5K–$10K (Fractional)', '$10K+ (Enterprise)'],
+    datasets: [
+      {
+        label: 'Gen Z',
+        data: [41, 33, 17, 7, 2],
+        backgroundColor: [COLORS.violet, COLORS.teal, COLORS.gold, COLORS.blue, COLORS.text2],
+        borderWidth: 2, borderColor: '#fff',
+      }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    cutout:'50%',
+    plugins:{
+      legend:{position:'bottom',labels:{font:{size:10}}},
+      title:{display:true,text:'Blended Avg. Across Cohorts — Initial Engagement Budget',font:{size:12,weight:'600'}}
+    }
+  }
+});
+</script>
+</body>
+</html>
